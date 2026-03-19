@@ -9,7 +9,6 @@
       href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
-
     <style>
       :root {
         --bg: #080b10;
@@ -27,7 +26,6 @@
         --display: "Syne", sans-serif;
         --body: "Noto Sans KR", sans-serif;
       }
-
       *,
       *::before,
       *::after {
@@ -39,7 +37,6 @@
         scroll-behavior: smooth;
         scroll-snap-type: y mandatory;
       }
-
       body {
         background: var(--bg);
         color: var(--text);
@@ -48,8 +45,6 @@
         overflow-x: hidden;
         cursor: none;
       }
-
-      /* ── Cursor ── */
       #cur {
         width: 6px;
         height: 6px;
@@ -60,7 +55,6 @@
         left: 0;
         pointer-events: none;
         z-index: 9999;
-        transition: transform 0.1s;
       }
       #cur-ring {
         width: 32px;
@@ -225,7 +219,6 @@
         line-height: 1.7;
         padding: 28px 32px;
         border: 1px solid;
-        position: relative;
       }
       .hook-prompt.bad {
         border-color: rgba(255, 45, 120, 0.25);
@@ -340,15 +333,41 @@
         line-height: 0.95;
         margin-bottom: 20px;
       }
-      .rcf-header h2 span {
-        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
-        color: transparent;
-      }
-      .rcf-header h2 em {
+
+      /* ── RCF 타이틀: 기본 무색 outline, 카드 hover 시 점등 ── */
+      .letter-r,
+      .letter-c,
+      .letter-f {
         font-style: normal;
-        color: var(--neon-cyan);
-        text-shadow: 0 0 40px rgba(0, 245, 212, 0.4);
+        -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.18);
+        color: transparent;
+        transition:
+          color 0.35s ease,
+          text-shadow 0.35s ease,
+          -webkit-text-stroke 0.35s ease;
       }
+      .letter-r.lit {
+        color: var(--neon-cyan);
+        -webkit-text-stroke: 0px;
+        text-shadow:
+          0 0 48px rgba(0, 245, 212, 0.7),
+          0 0 16px rgba(0, 245, 212, 0.4);
+      }
+      .letter-c.lit {
+        color: var(--neon-pink);
+        -webkit-text-stroke: 0px;
+        text-shadow:
+          0 0 48px rgba(255, 45, 120, 0.7),
+          0 0 16px rgba(255, 45, 120, 0.4);
+      }
+      .letter-f.lit {
+        color: var(--neon-yellow);
+        -webkit-text-stroke: 0px;
+        text-shadow:
+          0 0 48px rgba(247, 215, 22, 0.7),
+          0 0 16px rgba(247, 215, 22, 0.4);
+      }
+
       .rcf-sub {
         font-size: 15px;
         color: var(--muted);
@@ -356,7 +375,6 @@
         line-height: 1.9;
         margin-bottom: 64px;
       }
-
       .rcf-cards {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -424,6 +442,7 @@
         margin-bottom: 12px;
         letter-spacing: -0.03em;
       }
+      /* R=cyan, C=pink, F=yellow — 카드 내부 색상 */
       .rcf-card:nth-child(1) .rcf-letter {
         color: var(--neon-cyan);
         text-shadow: 0 0 30px rgba(0, 245, 212, 0.4);
@@ -851,7 +870,7 @@
 
     <!-- NAV -->
     <nav id="nav">
-      <div class="nav-logo">RCF_FRAMEWORK.kr</div>
+      <div class="nav-logo">minnnje-v2.github.com</div>
       <div class="nav-dots">
         <div class="nav-dot active" data-sec="0"></div>
         <div class="nav-dot" data-sec="1"></div>
@@ -869,27 +888,25 @@
             <span class="highlight-pink">"리포트 써줘."</span>
           </div>
           <div class="hook-result bad">
-            → 어딘가 붕 떠있고, 내 글 같지 않고.<br />
-            결국 처음부터 다시 쓴다.<br /><br />
+            → 어딘가 붕 떠있고, 내 글 같지 않고.<br />결국 처음부터 다시
+            쓴다.<br /><br />
             <em>"AI 별로네." — 하고 닫아버린다.</em>
           </div>
         </div>
-
         <div class="hook-good">
           <div class="hook-tag good">Good Prompt</div>
           <div class="hook-prompt good">
             <span class="highlight">"논문 심사위원 입장에서</span
             ><span style="color: var(--muted)">(R),</span><br />
-            경영학 마케팅 원론 과제 서론인데<br />
-            비전공 독자도 이해해야 해<span style="color: var(--muted)"
+            경영학 마케팅 원론 과제 서론인데<br />비전공 독자도 이해해야 해<span
+              style="color: var(--muted)"
               >(C),</span
             ><br />
             <span class="highlight-yellow">논문 스타일로 500자</span
             ><span style="color: var(--muted)">(F)."</span>
           </div>
           <div class="hook-result good">
-            → 바로 쓸 수 있는 결과물이 나온다.<br />
-            같은 AI. 다른 질문.<br /><br />
+            → 바로 쓸 수 있는 결과물이 나온다.<br />같은 AI. 다른 질문.<br /><br />
             <em
               >차이는
               <strong style="color: var(--neon-cyan)">어떻게 묻느냐</strong>에서
@@ -900,7 +917,6 @@
 
         <div class="hook-divider-label">VS</div>
       </div>
-
       <div class="hook-title fade">
         <h1>AI 시대의 문해력은 검색이 아니라 <span>질문</span>이다</h1>
         <p>스크롤해서 공식을 배워가세요 ↓</p>
@@ -911,19 +927,19 @@
     <section id="s1">
       <div class="blob blob1"></div>
       <div class="blob blob2"></div>
-
       <div class="sec-label fade">01 — Framework</div>
-
       <div class="rcf-header">
-        <h2 class="fade fade-d1"><span>R</span><em>C</em><span>F</span></h2>
+        <h2 class="fade fade-d1">
+          <span class="letter-r">R</span><span class="letter-c">C</span
+          ><span class="letter-f">F</span>
+        </h2>
         <p class="rcf-sub fade fade-d2">
-          AI가 별로가 아니다. 질문이 별로였던 것이다.<br />
-          선명한 질문을 만드는 단 하나의 공식.
+          AI가 별로가 아니다. 질문이 별로였던 것이다.<br />선명한 질문을 만드는
+          단 하나의 공식.
         </p>
       </div>
-
       <div class="rcf-cards">
-        <div class="rcf-card fade fade-d2">
+        <div class="rcf-card fade fade-d2" data-letter="r">
           <div class="rcf-letter">R</div>
           <div class="rcf-word">Role — 역할</div>
           <div class="rcf-desc">
@@ -934,7 +950,7 @@
             "면접관 입장에서"<br />"논문 심사위원처럼"<br />"마케팅 전문가로서"
           </div>
         </div>
-        <div class="rcf-card fade fade-d3">
+        <div class="rcf-card fade fade-d3" data-letter="c">
           <div class="rcf-letter">C</div>
           <div class="rcf-word">Context — 상황</div>
           <div class="rcf-desc">
@@ -946,7 +962,7 @@
             마감이야"
           </div>
         </div>
-        <div class="rcf-card fade fade-d4">
+        <div class="rcf-card fade fade-d4" data-letter="f">
           <div class="rcf-letter">F</div>
           <div class="rcf-word">Format — 형식</div>
           <div class="rcf-desc">
@@ -964,13 +980,10 @@
     <section id="s2">
       <div class="blob blob1"></div>
       <div class="blob blob2"></div>
-
       <div class="sec-label fade">02 — 실전 적용</div>
-
       <div class="prompt-header fade fade-d1">
         <h2>상황별<br /><em>프롬프트</em> 예시</h2>
       </div>
-
       <div class="tabs fade fade-d2">
         <button class="tab-btn active" data-tab="report">리포트</button>
         <button class="tab-btn" data-tab="cover">자소서</button>
@@ -983,8 +996,7 @@
           <div class="prompt-situation">상황 — 리포트 작성</div>
           <div class="prompt-text">
             "<span class="r">논문 심사위원 입장에서</span
-            ><span style="color: var(--muted)"> (R)</span>,<br />
-            <span class="c"
+            ><span style="color: var(--muted)"> (R)</span>,<br /><span class="c"
               >경영학 마케팅 원론 과제 서론인데<br />비전공 독자도 이해해야
               해</span
             ><span style="color: var(--muted)"> (C)</span>,<br />
@@ -1146,7 +1158,7 @@
             class="check-badge"
             style="
               color: var(--neon-cyan);
-              border-color: rgba(0, 245, 212, 0.2);
+              border: 1px solid rgba(0, 245, 212, 0.2);
               background: rgba(0, 245, 212, 0.08);
             "
           >
@@ -1159,7 +1171,7 @@
             class="check-badge"
             style="
               color: var(--neon-pink);
-              border-color: rgba(255, 45, 120, 0.2);
+              border: 1px solid rgba(255, 45, 120, 0.2);
               background: rgba(255, 45, 120, 0.08);
             "
           >
@@ -1172,7 +1184,7 @@
             class="check-badge"
             style="
               color: var(--neon-yellow);
-              border-color: rgba(247, 215, 22, 0.2);
+              border: 1px solid rgba(247, 215, 22, 0.2);
               background: rgba(247, 215, 22, 0.08);
             "
           >
@@ -1187,7 +1199,7 @@
           <span>QR CODE</span>
         </div>
         <div class="qr-label">프롬프트 예시 모음</div>
-        <a href="#" class="qr-url">yourid.github.io/rcf</a>
+        <a href="#" class="qr-url">minnnje-v2.github.io/rcf</a>
       </div>
     </section>
 
@@ -1242,7 +1254,23 @@
         });
       });
 
-      // ── Tabs ─────────────────────────────────
+      // ── RCF 타이틀 hover 연동 ──
+      const letterMap = {
+        r: document.querySelector(".letter-r"),
+        c: document.querySelector(".letter-c"),
+        f: document.querySelector(".letter-f"),
+      };
+      document.querySelectorAll(".rcf-card[data-letter]").forEach((card) => {
+        const key = card.dataset.letter;
+        card.addEventListener("mouseenter", () =>
+          letterMap[key].classList.add("lit"),
+        );
+        card.addEventListener("mouseleave", () =>
+          letterMap[key].classList.remove("lit"),
+        );
+      });
+
+      // Tabs
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document
@@ -1258,7 +1286,7 @@
         });
       });
 
-      // ── Scroll fade-in ───────────────────────
+      // Fade
       const obs = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
@@ -1268,12 +1296,13 @@
         { threshold: 0.12 },
       );
       document.querySelectorAll(".fade").forEach((el) => obs.observe(el));
-      // Hero instant
-      setTimeout(() => {
-        document
-          .querySelectorAll("#s0 .fade")
-          .forEach((el) => el.classList.add("in"));
-      }, 300);
+      setTimeout(
+        () =>
+          document
+            .querySelectorAll("#s0 .fade")
+            .forEach((el) => el.classList.add("in")),
+        300,
+      );
     </script>
   </body>
 </html>
